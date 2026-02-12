@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YST Global Solutions | Engineering the Future</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- React & ReactDOM -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <!-- Framer Motion (Corrected Version) -->
+    <script src="https://unpkg.com/framer-motion@10.16.4/dist/framer-motion.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Noto+Sans+Arabic:wght@400;700;900&display=swap');
+        
+        body {
+            font-family: 'Noto Sans Arabic', 'Inter', sans-serif;
+            background-color: #020202;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .text-gradient-gold {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 50%, #b45309 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        @keyframes scroll-left {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .animate-scroll {
+            animation: scroll-left 40s linear infinite;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(245, 158, 11, 0.3);
+            transform: translateY(-5px);
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #020202; }
+        ::-webkit-scrollbar-thumb { background: #222; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #f59e0b; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+        // Correct way to access framer-motion from CDN
+        const { motion, AnimatePresence } = window.Motion;
+
+        // Custom Icon Component to avoid Lucide-React CDN issues
+        const Icon = ({ name, size = 24, className = "" }) => {
+            useEffect(() => {
+                if (window.lucide) {
+                    window.lucide.createIcons();
+                }
+            }, [name]);
+            return <i data-lucide={name} style={{ width: size, height: size }} className={className}></i>;
+        };
+
+        const App = () => {
+            const [scrolled, setScrolled] = useState(false);
+
+            useEffect(() => {
+                const handleScroll = () => setScrolled(window.scrollY > 50);
+                window.addEventListener('scroll', handleScroll);
+                if (window.lucide) window.lucide.createIcons();
+                return () => window.removeEventListener('scroll', handleScroll);
+            }, []);
+
+            const partners = [
+                "Google Cloud", "Microsoft Azure", "Amazon AWS", "NVIDIA", "OpenAI", 
+                "Vercel", "Meta", "Adobe", "Apple", "React Native", "Docker", "Kubernetes", 
+                "Python", "Tailwind", "GitHub", "Cloudflare", "TypeScript", "PostgreSQL"
+            ];
+
+            const services = [
+                {
+                    title: "الذكاء الرقمي",
+                    icon: "globe",
+                    items: ["أنظمة ويب (Next.js 15)", "أبحاث تجربة المستخدم", "واجهات السحاب", "أنظمة QR الذكية"]
+                },
+                {
+                    title: "الهوية الجمالية",
+                    icon: "palette",
+                    items: ["تصميم الشعارات الأيقونية", "التسويق بالأداء", "بطاقات NFC فاخرة", "اللوحات المعمارية"]
+                },
+                {
+                    title: "البنية المؤسسية",
+                    icon: "briefcase",
+                    items: ["أختام رسمية ومشفرة", "أنظمة الفوترة ERP", "أصول البراندنج", "تطوير العمليات"]
+                },
+                {
+                    title: "الحلول الصناعية",
+                    icon: "layers",
+                    items: ["براندنج المنسوجات الراقية", "تغليف المنتجات الفاخرة", "لوجستيات العلامة"]
+                }
+            ];
+
+            const handleWhatsApp = (service) => {
+                const msg = encodeURIComponent(`مرحباً YST العالمية، أرغب في الاستفسار عن خدمة: ${service || 'استشارة تقنية'}`);
+                window.open(`https://wa.me/218915166502?text=${msg}`, '_blank');
+            };
+
+            return (
+                <div className="relative">
+                    <div className="fixed inset-0 pointer-events-none -z-10">
+                        <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-blue-600/5 rounded-full blur-[120px]"></div>
+                        <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-amber-600/5 rounded-full blur-[120px]"></div>
+                    </div>
+
+                    <nav className={`fixed top-0 w-full z-[100] transition-all duration-500 ${scrolled ? 'bg-black/90 backdrop-blur-xl py-3 border-b border-white/5' : 'py-8 bg-transparent'}`}>
+                        <div className="container mx-auto px-6 flex justify-between items-center">
+                            <div className="flex items-center gap-4 group cursor-pointer">
+                                <div className="w-12 h-12 relative">
+                                    <div className="absolute inset-0 bg-amber-500 rounded-xl rotate-6 group-hover:rotate-12 transition-transform"></div>
+                                    <div className="absolute inset-0.5 bg-black rounded-xl flex items-center justify-center font-black text-white text-lg border border-white/10">YST</div>
+                                </div>
+                                <div className="flex flex-col">
+                                    <span className="font-black text-xl tracking-tight">YST GLOBAL</span>
+                                    <span className="text-[8px] text-amber-500 tracking-[0.4em] font-bold">SOLUTIONS</span>
+                                </div>
+                            </div>
+                            <button onClick={() => handleWhatsApp()} className="px-6 py-2.5 rounded-xl bg-white text-black font-black text-xs uppercase hover:bg-amber-500 transition-all">
+                                ابدأ مشروعك
+                            </button>
+                        </div>
+                    </nav>
+
+                    <header className="min-h-screen flex flex-col items-center justify-center pt-20 px-6 text-center">
+                        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
+                            <span className="text-amber-500 font-bold text-[10px] tracking-[0.5em] uppercase mb-6 block">هندسة الواقع الرقمي</span>
+                            <h1 className="text-5xl md:text-8xl font-black mb-8 leading-[1.1]">
+                                نبتكر <span className="text-gradient-gold">المستقبل</span> <br /> بأعلى معايير الدقة
+                            </h1>
+                            <p className="max-w-2xl mx-auto text-gray-500 text-lg mb-12">
+                                من طرابلس الفرناج، نطلق حلولاً برمجية وهويات بصرية تتجاوز التوقعات وتنافس كبرى الشركات العالمية.
+                            </p>
+                            <div className="flex flex-wrap justify-center gap-4">
+                                <button onClick={() => handleWhatsApp()} className="px-10 py-4 rounded-2xl bg-amber-500 text-black font-black flex items-center gap-2 hover:scale-105 transition-transform">
+                                    تواصل مباشرة <Icon name="arrow-up-right" size={18} className="inline mr-2" />
+                                </button>
+                                <a href="#services" className="px-10 py-4 rounded-2xl glass-card font-black">استكشف الخدمات</a>
+                            </div>
+                        </motion.div>
+
+                        <div className="w-full mt-32 border-y border-white/5 bg-white/[0.01] py-8 overflow-hidden relative">
+                            <div className="flex whitespace-nowrap animate-scroll gap-16 items-center">
+                                {[...partners, ...partners].map((p, i) => (
+                                    <div key={i} className="flex items-center gap-3 text-gray-600 font-black text-2xl uppercase tracking-tighter hover:text-white transition-colors">
+                                        <div className="w-2 h-2 bg-amber-500 rounded-full"></div>
+                                        {p}
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </header>
+
+                    <section id="services" className="py-32 container mx-auto px-6">
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                            {services.map((s, i) => (
+                                <div key={i} className="glass-card p-8 rounded-[32px] flex flex-col">
+                                    <div className="w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center mb-8 text-amber-500 border border-white/10">
+                                        <Icon name={s.icon} />
+                                    </div>
+                                    <h3 className="text-2xl font-black mb-6">{s.title}</h3>
+                                    <div className="flex-1 space-y-3 mb-8">
+                                        {s.items.map((item, idx) => (
+                                            <div key={idx} onClick={() => handleWhatsApp(item)} className="p-3 rounded-xl bg-white/5 hover:bg-amber-500/10 cursor-pointer transition-all border border-transparent hover:border-amber-500/20 text-xs font-bold text-gray-400 hover:text-white">
+                                                {item}
+                                            </div>
+                                        ))}
+                                    </div>
+                                    <button onClick={() => handleWhatsApp(s.title)} className="w-full py-3 rounded-xl bg-white/5 text-xs font-black hover:bg-white hover:text-black transition-all">اطلب الآن</button>
+                                </div>
+                            ))}
+                        </div>
+                    </section>
+
+                    <section className="py-32 px-6">
+                        <div className="container mx-auto max-w-6xl glass-card rounded-[48px] overflow-hidden grid grid-cols-1 lg:grid-cols-2">
+                            <div className="p-12 md:p-20">
+                                <h2 className="text-4xl font-black mb-4">تعاون عالمي</h2>
+                                <p className="text-gray-500 mb-12">تفضل بزيارة مقرنا في طرابلس أو تواصل معنا رقمياً عبر الواتساب.</p>
+                                
+                                <div className="space-y-8">
+                                    <div onClick={() => window.open('https://maps.google.com/?q=Tripoli+Al+Furnaj', '_blank')} className="flex items-center gap-6 cursor-pointer group">
+                                        <div className="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center text-gray-500 group-hover:text-amber-500 transition-all"><Icon name="map-pin" /></div>
+                                        <div>
+                                            <span className="block text-[10px] font-black text-gray-600 uppercase">الموقع</span>
+                                            <span className="font-bold">ليبيا، طرابلس - الفرناج</span>
+                                        </div>
+                                    </div>
+                                    <div onClick={() => handleWhatsApp()} className="flex items-center gap-6 cursor-pointer group">
+                                        <div className="w-12 h-12 rounded-xl bg-amber-500 text-black flex items-center justify-center"><Icon name="phone" /></div>
+                                        <div>
+                                            <span className="block text-[10px] font-black text-gray-600 uppercase">واتساب</span>
+                                            <span className="font-bold text-amber-500">091-516-6502</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div className="h-[400px] lg:h-auto bg-[#050505] relative flex items-center justify-center">
+                                <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(#333 1px, transparent 1px)', backgroundSize: '30px 30px' }}></div>
+                                <div className="text-center relative">
+                                    <div className="w-24 h-24 bg-amber-500/10 rounded-full flex items-center justify-center mb-6 relative mx-auto">
+                                        <div className="absolute inset-0 animate-ping bg-amber-500 rounded-full opacity-20"></div>
+                                        <Icon name="map-pin" size={40} className="text-amber-500" />
+                                    </div>
+                                    <h4 className="font-black text-sm uppercase mb-2">YST HEADQUARTERS</h4>
+                                    <p className="text-[10px] text-gray-500 font-mono tracking-widest uppercase">32.8872° N, 13.1913° E</p>
+                                    <button onClick={() => window.open('https://maps.google.com/?q=Tripoli+Al+Furnaj', '_blank')} className="mt-6 px-6 py-2 rounded-xl bg-white/5 border border-white/10 text-[10px] font-black hover:bg-amber-500 hover:text-black transition-all">فتح الخرائط</button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <footer className="py-20 border-t border-white/5 text-center">
+                        <span className="text-[10px] font-black text-gray-700 tracking-[0.4em] uppercase">YST GLOBAL SOLUTIONS © 2026 | Developed by Yosef Elsead</span>
+                    </footer>
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+
+    <!-- Babel for JSX compilation -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</body>
+</html>
